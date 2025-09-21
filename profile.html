@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Priya Sharma - Digital Artist | Talent Search</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background-attachment: fixed;
+      color: #fff;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated background elements */
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .floating-shape {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: float 20s infinite linear;
+    }
+
+    .floating-shape:nth-child(1) {
+      width: 80px;
+      height: 80px;
+      top: 20%;
+      left: -10%;
+      animation-delay: 0s;
+    }
+
+    .floating-shape:nth-child(2) {
+      width: 60px;
+      height: 60px;
+      top: 60%;
+      left: -8%;
+      animation-delay: -5s;
+    }
+
+    .floating-shape:nth-child(3) {
+      width: 100px;
+      height: 100px;
+      top: 40%;
+      left: -12%;
+      animation-delay: -10s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateX(-100px) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(calc(100vw + 100px)) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .background-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.05;
+      background-image: 
+        radial-gradient(circle at 25% 25%, #FFD700 2px, transparent 2px),
+        radial-gradient(circle at 75% 75%, #FFD700 2px, transparent 2px);
+      background-size: 100px 100px;
+      animation: patternMove 20s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes patternMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(100px, 100px); }
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(45deg, #ffd700, #ff6b6b, #4ecdc4);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 3s ease-in-out infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-links a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .nav-links a:hover::before {
+      left: 100%;
+    }
+
+    /* Profile Container */
+    .profile-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      width: 100%;
+      padding: 40px 20px;
+    }
+
+    /* Banner Section */
+    .banner {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      height: 400px;
+      background: url('https://i.ibb.co/BBVFYQ4/art-banner.jpg') center/cover no-repeat;
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
+      backdrop-filter: blur(10px);
+    }
+
+    .profile-info {
+      position: relative;
+      text-align: center;
+      color: white;
+      z-index: 2;
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid #ffd700;
+      object-fit: cover;
+      margin-bottom: 20px;
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .profile-pic:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+    }
+
+    .profile-info h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      margin: 15px 0;
+      background: linear-gradient(45deg, #ffd700, #ff6b6b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 300;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 30px;
+    }
+
+    .stats div {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 15px 20px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .stats div:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 215, 0, 0.2);
+      border-color: rgba(255, 215, 0, 0.5);
+    }
+
+    .stats strong {
+      font-size: 1.8rem;
+      font-weight: 800;
+      display: block;
+      color: #ffd700;
+    }
+
+    .stats span {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .follow {
+      background: linear-gradient(45deg, #ffd700, #ffab00);
+      color: #333;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .follow::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .follow:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(255, 215, 0, 0.4);
+    }
+
+    .follow:hover::before {
+      left: 100%;
+    }
+
+    .commission-btn {
+      background: linear-gradient(45deg, #ff6b6b, #ff4757);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .commission-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .commission-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);
+    }
+
+    .commission-btn:hover::before {
+      left: 100%;
+    }
+
+    /* Sections */
+    section {
+      width: 100%;
+      max-width: 1200px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      padding: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    section:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(45deg, #ffd700, #ff6b6b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* About Section */
+    .about p {
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Portfolio */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.5s ease;
+    }
+
+    .gallery-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, rgba(255, 215, 0, 0.8), rgba(255, 107, 107, 0.8));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+
+    .gallery-item:hover::before {
+      opacity: 1;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 2;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .view-icon {
+      color: #fff;
+      font-size: 2rem;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Feedback Section */
+    .comments {
+      margin-bottom: 30px;
+    }
+
+    .comment {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      font-size: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .comment:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateX(10px);
+    }
+
+    .comment strong {
+      color: #ffd700;
+      font-weight: 700;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      font-family: inherit;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      resize: vertical;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #ffd700;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+    }
+
+    textarea::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .comment-btn {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .comment-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .comment-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+    }
+
+    .comment-btn:hover::before {
+      left: 100%;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 20px;
+      }
+      
+      .profile-page {
+        padding: 20px 15px;
+      }
+      
+      .banner {
+        height: 300px;
+      }
+      
+      .profile-info h1 {
+        font-size: 2rem;
+      }
+      
+      .stats {
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      section {
+        padding: 25px;
+      }
+      
+      section h2 {
+        font-size: 2rem;
+      }
+      
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-animation">
+    <div class="floating-shape"></div>
+    <div class="floating-shape"></div>
+    <div class="floating-shape"></div>
+  </div>
+
+  <div class="background-pattern"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">Talent Search</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="category.html">Categories</a>
+      <a href="#about">About</a>
+      <a href="index2.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="profile-page">
+
+    <!-- Top Banner -->
+    <section class="banner">
+      <div class="profile-info">
+        <img src="https://i.ibb.co/9YnCrGk/profile-avatar.png" alt="Artist Avatar" class="profile-pic">
+        <h1>Priya Sharma</h1>
+        <p class="tagline">Digital Illustrator • Concept Artist • Storyteller</p>
+        <div class="stats">
+          <div><strong>120</strong><span>Works</span></div>
+          <div><strong>3.2k</strong><span>Followers</span></div>
+          <div><strong>210</strong><span>Following</span></div>
+        </div>
+        <div class="cta-buttons">
+          <button class="follow">Follow</button>
+          <a href="commission.html" class="commission-btn">Commission Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+      <h2>About Me</h2>
+      <p>
+        Hi! I'm Priya, a passionate artist who loves bringing characters and ideas to life.
+        My work blends vibrant colors with deep storytelling. I create illustrations, concept
+        art, and character designs for games, books, and personal commissions.
+      </p>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio">
+      <h2>My Portfolio</h2>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="https://i.ibb.co/7SD3mQW/art1.jpg" alt="Artwork 1">
+          <div class="gallery-overlay">
+            <div class="view-icon">👁</div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://i.ibb.co/FYnLzWR/art2.jpg" alt="Artwork 2">
+          <div class="gallery-overlay">
+            <div class="view-icon">👁</div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://i.ibb.co/zfQtzs1/art3.jpg" alt="Artwork 3">
+          <div class="gallery-overlay">
+            <div class="view-icon">👁</div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://i.ibb.co/DYwLXL5/art4.jpg" alt="Artwork 4">
+          <div class="gallery-overlay">
+            <div class="view-icon">👁</div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://i.ibb.co/5hCWxS3/art5.jpg" alt="Artwork 5">
+          <div class="gallery-overlay">
+            <div class="view-icon">👁</div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://i.ibb.co/ccr3ht7/art6.jpg" alt="Artwork 6">
+          <div class="gallery-overlay">
+            <div class="view-icon">👁</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section class="feedback">
+      <h2>Community Feedback</h2>
+      <div class="comments">
+        <div class="comment"><strong>Arjun:</strong> Your art style is incredible! The way you blend colors and emotions is truly inspiring.</div>
+        <div class="comment"><strong>Meera:</strong> This inspired me to start painting again. Your work has such depth and character!</div>
+        <div class="comment"><strong>Raj:</strong> Absolutely stunning portfolio! I'd love to commission a piece from you.</div>
+      </div>
+      <textarea placeholder="Share your thoughts about Priya's work..."></textarea>
+      <button class="comment-btn">Post Comment</button>
+    </section>
+
+  </div>
+
+  <script>
+    // Add interactive effects
+    document.addEventListener('mousemove', (e) => {
+      const shapes = document.querySelectorAll('.floating-shape');
+      const mouseX = e.clientX / window.innerWidth;
+      const mouseY = e.clientY / window.innerHeight;
+      
+      shapes.forEach((shape, index) => {
+        const speed = (index + 1) * 0.2;
+        const x = (mouseX - 0.5) * speed * 20;
+        const y = (mouseY - 0.5) * speed * 20;
+        shape.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    });
+
+    // Follow button interaction
+    const followBtn = document.querySelector('.follow');
+    let isFollowing = false;
+
+    followBtn.addEventListener('click', () => {
+      if (!isFollowing) {
+        followBtn.textContent = 'Following';
+        followBtn.style.background = 'linear-gradient(45deg, #4CAF50, #45a049)';
+        isFollowing = true;
+      } else {
+        followBtn.textContent = 'Follow';
+        followBtn.style.background = 'linear-gradient(45deg, #ffd700, #ffab00)';
+        isFollowing = false;
+      }
+    });
+
+    // Comment functionality
+    const commentBtn = document.querySelector('.comment-btn');
+    const textarea = document.querySelector('textarea');
+    const commentsContainer = document.querySelector('.comments');
+
+    commentBtn.addEventListener('click', () => {
+      const commentText = textarea.value.trim();
+      if (commentText) {
+        const newComment = document.createElement('div');
+        newComment.className = 'comment';
+        newComment.innerHTML = `<strong>You:</strong> ${commentText}`;
+        commentsContainer.appendChild(newComment);
+        textarea.value = '';
+        
+        // Add animation
+        newComment.style.opacity = '0';
+        newComment.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+          newComment.style.transition = 'all 0.5s ease';
+          newComment.style.opacity = '1';
+          newComment.style.transform = 'translateY(0)';
+        }, 100);
+      }
+    });
+
+    // Gallery hover effects
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    galleryItems.forEach(item => {
+      item.addEventListener('mouseenter', function() {
+        this.style.zIndex = '10';
+      });
+      
+      item.addEventListener('mouseleave', function() {
+        this.style.zIndex = '1';
+      });
+    });
+  </script>
+</body>
+</html>
